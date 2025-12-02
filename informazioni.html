@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Music analysis application</title>
+  <link rel="stylesheet" href="stileTSNE.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+  <script src="tsne/tsne.js"></script>
+  <script src="//d3js.org/d3.v3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/essentia.js@0.1.3/dist/essentia-wasm.web.js"></script>
+  <script src='https://cdn.jsdelivr.net/npm/essentia.js@0.1.3/dist/essentia.js-core.js'></script>
+  <script src="https://cdn.jsdelivr.net/npm/essentia.js@0.1.3/dist/essentia.js-extractor.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+  <script src="class.js"></script>
+  
+  <!--<script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+  <script src="tsne/tsne.js"></script>
+  <script src="//d3js.org/d3.v3.min.js"></script>
+  
+  -->
+<!-- Tracking code -->
+</head>
+
+<body>
+<div class="titolo">
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="classificatore.html">Classifica un brano</a></li>
+            <li><a href="visualizzatore.html">Visualizza il brano con t-SNE</a></li>
+            <li><a href="informazioni.html">Informazioni</a></li>
+        </ul>
+    </nav>
+    <h1 style="text-align:center;">Informazioni</h1>
+</div>
+
+<div class="container">
+    <h3>Che rete neurale abbiamo usato?</h3>
+    Per la classificazione delle composizioni musicali è stata usata una rete neurale convoluzionale addestrata su 
+    una porzione del dataset <a href="https://magenta.tensorflow.org/datasets/maestro">Maestro</a>.
+</div>
+
+<div class="container">
+  <h3>Che cos'è t-SNE?</h3> 
+  T-distributed Stochastic Neighbor Embedding, t-SNE, è un algoritmo di visualizzazione, nato nel 2008, capace di mantenere la struttura significativa dei dati
+  originali anche dopo la trasformazione di questi in una bassa dimensione. <br> 
+  Per l'implementazione di t-SNE in JavaScript è stata presa come punto di riferimento la web demo <a href="https://cs.stanford.edu/people/karpathy/tsnejs/csvdemo.html">t-SNE CSV web demo</a>.
+</div>
+
+<footer >Sito creato per il progetto di laurea di Martina Lombardo<br></footer>
+</body>
+</html>

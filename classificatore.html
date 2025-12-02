@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Music analysis application</title>
+  <link rel="stylesheet" href="stileTSNE.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+  <script src="tsne/tsne.js"></script>
+  <script src="//d3js.org/d3.v3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/essentia.js@0.1.3/dist/essentia-wasm.web.js"></script>
+  <script src='https://cdn.jsdelivr.net/npm/essentia.js@0.1.3/dist/essentia.js-core.js'></script>
+  <script src="https://cdn.jsdelivr.net/npm/essentia.js@0.1.3/dist/essentia.js-extractor.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+  <script src="class.js"></script>
+</head>
+
+<body>
+    <div class="titolo">
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="classificatore.html">Classifica un brano</a></li>
+                <li><a href="visualizzatore.html">Visualizza il brano con t-SNE</a></li>
+                <li><a href="informazioni.html">Informazioni</a></li>
+            </ul>
+        </nav>
+        <h1 style="text-align:center;">Music Classification</h1>
+    </div>
+<div class="container">
+    <p>
+    Scegli un brano da classificare tra quelli messi a disposizione:</p> 
+    <p id ="menu"> Seleziona un brano:
+        <select id="selecti">
+            <option class= "liszt" value="./testB/testB/Franz Liszt.15.wav"> Trascendental Etude n. 1, Preludio</option>
+            <option class= "liszt" value="./valB/Franz Liszt.41.wav">Venezia e Napoli, III</option>
+            <option class= "liszt" value="./valB/Franz Liszt.44.wav">Hungarian Rhapsodies No. 10</option>
+            <option class= "liszt" value="./valB/Franz Liszt.105.wav">Venezia e Napoli, I</option>
+
+            <option class="schubert" value="./testB/testB/Franz Schubert.16.wav">Sonata n. 18 in sol maggiore, op. 78, D.894</option>
+            <option class="schubert" value="./valB/Franz Schubert.11.wav">Moment musiceaux n. 3</option>
+            <option class="schubert" value="./valB/Franz Schubert.44.wav">Sonata n. 4 in la minore, D. 537</option>
+            <option class="schubert" value="./valB/Franz Schubert.102.wav">Sonata n. 21 in si bemolle maggiore, D. 960</option>
+
+            <option class="chopin" value="./valB/Fryderyk Chopin.33.wav">Polacca in La maggiore op. 53</option>
+            <option class="chopin" value="./valB/Fryderyk Chopin.41.wav">Studio n. 6 op 25</option>
+            <option class="chopin" value="./valB/Fryderyk Chopin.56.wav">Studio n. 11 op. 25 </option>
+            <option class="chopin" value="./valB/Fryderyk Chopin.64.wav">Scherzo n. 4 in Mi, op 54</option>
+            <option class="chopin" value="./testB/testB/Fryderyk Chopin.30.wav">Notturno n. 2 in Mi bemolle maggiore, op. 55</option>
+
+            <option class="bach" value="./valB/Johann Sebastian Bach.13.wav">Clavicembalo ben temperato, Preludio e Fuga n. 15 in sol maggiore</option>
+            <option class="bach" value="./valB/Johann Sebastian Bach.17.wav">Duet n. 1 in mi minore BWM 802</option>
+            <option class="bach" value="./valB/Johann Sebastian Bach.61.wav">Clavicembalo ben temperato, Preludio e Fuga n. 3 in Do diesis maggiore</option>
+            <option class="bach" value="./valB/Johann Sebastian Bach.64.wav">Clavicembalo ben temperato, Preludio e Fuga n. 6 in Re minore</option>
+
+            <option class="beethoven" value="./testB/testB/Ludwig van Beethoven.113.wav">Sonata n. 29 in si bemolle maggiore, op. 106</option> 
+            <option class="beethoven" value="./valB/Ludwig van Beethoven.15.wav">Frammento tratto dalle 32 variazioni, WoO 80</option>
+            <option class="beethoven" value="./valB/Ludwig van Beethoven.27.wav">Fantasia op. 77</option>
+            <option class="beethoven" value="./valB/Ludwig van Beethoven.43.wav">Sonata in re minore n. 17 op. 31</option>
+            <option class="beethoven" value="./valB/Ludwig van Beethoven.51.wav">Sonata n. 27 in mi minore  </option>
+            <option class="beethoven" value="./valB/Ludwig van Beethoven.102.wav">Eroica variation, op 35 </option>
+        </select>
+    </p>
+    <button id="bottone">Classifica il brano</button>
+</div>
+<div id="popup" style="display:none;">Sto analizzando il brano. L'operazione richiederà qualche secondo</div>
+<div id="container2" style="display:none;">
+    <h3>Risultati:</h3>
+    <canvas id="myChart" style="float: left;width:120%;max-width:900px; font-size:2em;"></canvas><br>
+    <div id="messImposta">   </div>
+    <div id="messImposta2">   </div>
+    <div id="messImposta3">   </div>
+    <div id="messImposta4">   </div>
+    <div id="messImposta5">   </div><br>
+    <div>
+        <div id="liszt1">
+            <img src="img/liszt.jfif" >
+            <p>Franz Liszt, nato a Raiding, Austria, il 22 ottobre 1811</p>
+        </div>
+        <div id="schubert1">
+            <img src="img/schubert.jfif" >
+            <p>Franz Schubert, nato il 31 gennaio 1797 a Himmelpfortgrund</p>
+        </div>
+        <div id="chopin1">
+            <img src="img/chopin.jfif" >
+            <p>Fryderyk Chopin, nato il 1 marzo 1810 a Żelazowa Wola, Polonia</p>
+        </div>
+        <div id="bach1">
+            <img src="img/bach.jfif" >
+            <p>Johann Sebastian Bach, nato il 31 marzo 1685 a Eisenach, Germania</p>
+        </div>
+        <div id="beethoven1">
+            <img src="img/beethoven.jfif" >
+            <p>Ludwig van Beethoven, nato nel dicembre 1770 a Bonn, Germania</p>
+        </div>
+    </div>
+    
+    <button id="bottone2" onclick="location.href = 'visualizzatore.html';">Visualizzatore</button>    
+</div>
+ 
+</div>
+<footer >Sito creato per il progetto di laurea di Martina Lombardo<br></footer>
+</body>
+</html>

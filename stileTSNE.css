@@ -1,0 +1,314 @@
+body{
+   font-family: "Poppins", sans-serif;
+   font-size:1.5em;
+   background-image: url(img/reti-neurali.jpeg);
+   background-repeat: no-repeat;
+   background-size: cover;
+   background-attachment:fixed;
+}
+
+ .titolo{
+   margin-right:10%;
+   margin-left:10%;
+   padding-bottom:20px;;
+   background-color: rgba(233, 227, 227, 0.836);
+ }
+ .titolo nav{
+   border-bottom: #333 5px solid;
+ }
+.titolo h1 {
+   font-size:3em;
+}
+
+ .genere {
+   text-align:center;
+ }
+ul {
+	list-style-type: none;
+	margin-top: 0;
+   margin-left:10%;
+   margin-right:10%;
+	padding: 0;
+	overflow: hidden;
+  }
+  li {
+	float: left;
+  }
+  a{
+   text-decoration: underline;
+   color:black;
+  }
+  li a {
+   font-size:1.5em;
+	display: block;
+	color: black;
+	text-align: center;
+	padding: 14px 30px;
+	text-decoration: none;
+  }
+  
+  li a:hover {
+	background-color: white;
+  }
+select{
+   font-size:0.8em;
+}
+svg {
+   border: 1px solid #333;
+   margin-top: 20px;
+ }
+ #legend svg {
+   height:250px;
+   width:800px;
+   border: 1px solid #333;
+   margin-top: 20px;
+ }
+.container{
+   font-size:1.5em;
+   background-color: rgba(233, 227, 227, 0.836);
+   margin-top:5%;
+   margin-left:10%;
+   margin-right:10%;
+   padding:5%;
+}
+.container3{
+   text-align:center;
+   font-size:1.5em;
+   background-color: rgba(233, 227, 227, 0.836);
+   margin-top:5%;
+   margin-left:10%;
+   margin-right:10%;
+   padding:5%;
+
+}
+#container2{
+   font-size:1.5em;
+   background-color:rgba(255, 255, 255, 0.877);
+   margin-left:10%;
+   margin-right:10%;
+   padding:5%;
+}
+
+ 
+ select {
+   background-color: rgb(235, 239, 243);
+   border-radius: 10px ;
+ }
+ 
+ embed{
+   width:180%;
+ }
+ 
+ #torna{
+   appearance: none;
+  background-color: #2e9c4f9a;
+  border: 1px solid rgba(27, 31, 35, .15);
+  color: black;
+  cursor: pointer;
+  font-size: 1.1em;
+  padding: 16px 26px;
+  text-align: center;
+  text-decoration: none;
+ }
+ #torna:hover {
+   background-color: #d2dbd5;
+ }
+ #popup{
+   margin-right:20%;
+   margin-left:20%;
+   font-size:2em;
+   text-align:center;
+   border:#333 10px solid;
+   background-color:rgba(233, 227, 227, 0.836);
+ }
+/* CSS */
+button {
+   font-family:" Poppins";
+  appearance: none;
+  background-color:  #2e9c4f9a;
+  border: 1px solid rgba(27, 31, 35, .15);
+  color: black;
+  cursor: pointer;
+  font-size: 1.1em;
+  padding: 6px 16px;
+  text-align: center;
+  text-decoration: none;
+}
+#legend button{
+    border-radius:40px; margin-bottom:-25px; margin-right:8px; margin-left:8px;
+}
+
+button:focus:not(:focus-visible):not(.focus-visible) {
+  box-shadow: none;
+  outline: none;
+}
+
+button:hover {
+  background-color: #2c974b;
+}
+
+button:focus {
+  box-shadow: rgba(46, 164, 79, .4) 0 0 0 3px;
+  outline: none;
+}
+
+button:disabled {
+  background-color: #94d3a2;
+  border-color: rgba(27, 31, 35, .1);
+  color: rgba(255, 255, 255, .8);
+  cursor: default;
+}
+
+button:active {
+  background-color: #298e46;
+  box-shadow: rgba(20, 70, 32, .2) 0 1px 0 inset;
+}
+#liszt1,#bach1,#schubert1,#chopin1,#beethoven1{
+   margin-top: 10%;
+}
+#cost{
+   text-align:left;
+   width:50px;
+}
+#legend{
+   float:right;
+}
+footer{
+   font-size:1.5em;
+   background-color: rgba(233, 227, 227, 0.836);
+   margin-top:10%;
+   margin-right:10%;
+   margin-left:10%;
+   padding-right:70px;
+   padding-left:80px;
+}
+
+/* --- Responsivity --- */
+
+@media only screen and (min-width: 321px) and (max-width: 1000px) {
+	body{
+		font-size:1.2em;
+		line-height: 30pt;
+      background-image: url(img/reti-neurali.jpeg);
+      background-repeat: repeat;
+	}
+   footer{
+      margin-top:130%;
+   }
+   .logo img {
+      float: left;
+      margin-left:10%;
+      padding-top:5%;
+      width: 100px;
+      height: 50px;
+      }
+   .logo h1{
+      margin-left:10%;
+      margin-right:10%;
+   }
+   select{
+      width:30%;
+   }
+	#liszt1,#bach1,#schubert1,#chopin1,#beethoven1{
+      float:left;
+   }
+}
+@media only screen and (min-width: 1000px) and (max-width: 1800px) {
+	body{
+      font-size:2em;
+   }
+   .logo img {
+      float: left;
+      margin-left:10%;
+      padding-top:5%;
+      width: 200px;
+      height: 150px;
+      }
+   
+   select{
+      width:80%;
+   }
+   #liszt1,#bach1,#schubert1,#chopin1,#beethoven1{
+      float:left;
+      margin-left:10%;
+      margin-right:10%;
+   }
+	
+}
+
+/*
+p, button, .col-sm-4, ul, #messImposta, #messImposta3,#messImposta2, #messImposta4, #messImposta5{
+		font-size:1.5em;
+		line-height: 1em;
+	}
+input, select, #descrL, #descrS,#descrB,#descrC,#descrBach{
+	font-size:1em;
+}
+.container{
+	margin:5%;
+}
+#descrL, #descrS,#descrB,#descrC,#descrBach{
+	margin:10%;
+}
+#tsne{
+	margin-top:10%;
+}
+.slider-container
+{
+    width: 800px;
+    height: 400px;
+    background-color: yellow;
+    margin-left: 15%;
+    margin-right: auto;
+    margin-top: 0px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.image-container
+{
+    width: 4000px;
+    background-color: black;
+    height: 400px;
+    clear: both;
+    position: relative;
+   
+    -webkit-transition: left 2s;
+    -moz-transition: left 2s;
+    -o-transition: left 2s;
+    transition: left 2s;
+}
+#slider-image-1:target ~ .image-container
+{
+   left: -400px;
+}
+#slider-image-2:target ~ .image-container
+{
+   left: -900px;
+}
+#slider-image-3:target ~ .image-container
+{
+   left: -1600px;
+}
+#slider-image-4:target ~ .image-container
+{
+   left: -2200px;
+}
+#slider-image-5:target ~ .image-container
+{
+   left: -3000px;
+}
+.button-container
+{
+	position: relative;
+	top: -20px;
+}
+.slider-change
+{
+	display: inline-block;
+	height: 10px;
+	width: 10px;
+	border-radius: 5px;
+	background-color: black;
+}
+*/

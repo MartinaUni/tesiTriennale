@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Music analysis application</title>
+  <link rel="stylesheet" href="stileTSNE.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+  <script src="tsne/tsne.js"></script>
+  <script src="//d3js.org/d3.v3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/essentia.js@0.1.3/dist/essentia-wasm.web.js"></script>
+  <script src='https://cdn.jsdelivr.net/npm/essentia.js@0.1.3/dist/essentia.js-core.js'></script>
+  <script src="https://cdn.jsdelivr.net/npm/essentia.js@0.1.3/dist/essentia.js-extractor.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+  <script src="class.js"></script>
+  
+  <!--<script src="https://code.jquery.com/jquery-1.11.2.min.js"></script>
+  <script src="tsne/tsne.js"></script>
+  <script src="//d3js.org/d3.v3.min.js"></script>
+  
+  -->
+<!-- Tracking code -->
+</head>
+
+<body>
+    <div class="titolo">
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="classificatore.html">Classifica un brano</a></li>
+                <li><a href="visualizzatore.html">Visualizza il brano con t-SNE</a></li>
+                <li><a href="informazioni.html">Informazioni</a></li>
+            </ul>
+        </nav>
+        <h1 style="text-align:center;">Home</h1>
+    </div>
+<div class="container">
+  <h3>Benvenuto! Prova ad analizzare brani musicali da un altro punto di vista; utilizza il classificatore per proseguire con il visualizzatore:</h3>
+  <div class = "genere">
+    <img  id = "vis" src="img/1bis.png" alt="Martina Lombardo"   onclick="location.href = 'classificatore.html';">
+  </div>
+</div>
+<footer >Sito creato per il progetto di laurea di Martina Lombardo<br></footer>
+</body>
+</html>
